@@ -1,0 +1,40 @@
+<%- include('../partials/header') %>
+
+<div class="card">
+  <h1>Apply for Leave</h1>
+  <p class="muted" style="margin-bottom:18px;">
+    Available balance — Sick: <strong><%= balances.Sick %></strong> ·
+    Casual: <strong><%= balances.Casual %></strong> ·
+    Earned: <strong><%= balances.Earned %></strong> · Unpaid: unlimited.
+    Weekends &amp; public holidays are not counted.
+  </p>
+  <form action="/leaves" method="POST" class="stack">
+    <div>
+      <label for="leaveType">Leave Type</label>
+      <select id="leaveType" name="leaveType" required>
+        <option value="Sick">Sick</option>
+        <option value="Casual">Casual</option>
+        <option value="Earned">Earned</option>
+        <option value="Unpaid">Unpaid</option>
+      </select>
+    </div>
+    <div>
+      <label for="startDate">Start Date</label>
+      <input type="date" id="startDate" name="startDate" required />
+    </div>
+    <div>
+      <label for="endDate">End Date</label>
+      <input type="date" id="endDate" name="endDate" required />
+    </div>
+    <div>
+      <label for="reason">Reason</label>
+      <textarea id="reason" name="reason" required></textarea>
+    </div>
+    <div class="actions">
+      <button type="submit" class="btn btn-primary">Submit Request</button>
+      <a href="/leaves" class="btn btn-secondary">Cancel</a>
+    </div>
+  </form>
+</div>
+
+<%- include('../partials/footer') %>

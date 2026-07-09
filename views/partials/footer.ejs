@@ -1,0 +1,73 @@
+<% if (currentUser) { %>
+    </main>
+  </div>
+</div>
+<% } else { %>
+  </div>
+</div>
+<% } %>
+
+<script>
+  // Mobile sidebar toggle
+  (function () {
+    var burger = document.getElementById('hamburger');
+    var sidebar = document.getElementById('sidebar');
+    if (burger && sidebar) {
+      burger.addEventListener('click', function () {
+        sidebar.classList.toggle('open');
+      });
+      document.addEventListener('click', function (e) {
+        if (window.innerWidth <= 860 && sidebar.classList.contains('open') &&
+            !sidebar.contains(e.target) && e.target !== burger && !burger.contains(e.target)) {
+          sidebar.classList.remove('open');
+        }
+      });
+    }
+  })();
+
+  // Auto-dismiss flash messages
+  (function () {
+    document.querySelectorAll('.js-alert').forEach(function (el) {
+      setTimeout(function () {
+        el.style.transition = 'opacity .5s ease, transform .5s ease';
+        el.style.opacity = '0';
+        el.style.transform = 'translateY(-8px)';
+        setTimeout(function () { el.remove(); }, 500);
+      }, 4500);
+    });
+  })();
+
+  // Animated count-up for stat cards
+  (function () {
+    var els = document.querySelectorAll('.stat-value[data-count]');
+    els.forEach(function (el) {
+      var target = parseInt(el.getAttribute('data-count'), 10) || 0;
+      if (target === 0) { el.textContent = '0'; return; }
+      var start = 0;
+      var steps = 30;
+      var inc = target / steps;
+      var i = 0;
+      var timer = setInterval(function () {
+        i++;
+        var val = Math.round(inc * i);
+        if (val >= target) { val = target; clearInterval(timer); }
+        el.textContent = val;
+      }, 22);
+    });
+  })();
+
+  // Copy the review comment into whichever action (approve/reject) is submitted
+  (function () {
+    document.querySelectorAll('.review-cell').forEach(function (cell) {
+      var input = cell.querySelector('.review-input');
+      cell.querySelectorAll('form').forEach(function (form) {
+        form.addEventListener('submit', function () {
+          var proxy = form.querySelector('.comment-proxy');
+          if (proxy && input) proxy.value = input.value;
+        });
+      });
+    });
+  })();
+</script>
+</body>
+</html>

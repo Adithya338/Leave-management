@@ -1,0 +1,17 @@
+# Render.com blueprint — deploy a free web service.
+# In Render: New > Blueprint > connect this repo. Then set the secret
+# environment variables (MONGO_URI, SESSION_SECRET) in the dashboard.
+services:
+  - type: web
+    name: employee-leave-management-system
+    runtime: node
+    plan: free
+    buildCommand: npm ci
+    startCommand: node server.js
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: MONGO_URI
+        sync: false
+      - key: SESSION_SECRET
+        generateValue: true

@@ -1,0 +1,43 @@
+<%- include('../partials/header') %>
+
+<div class="topbar">
+  <div>
+    <h1>Employees</h1>
+    <p class="muted">Team members and their remaining leave balance</p>
+  </div>
+</div>
+
+<div class="card">
+  <% if (employees.length === 0) { %>
+    <div class="empty-state"><p>No employees registered yet.</p></div>
+  <% } else { %>
+  <div class="table-wrap">
+  <table>
+    <thead>
+      <tr>
+        <th>Name</th>
+        <th>Email</th>
+        <th>Department</th>
+        <th>Sick</th>
+        <th>Casual</th>
+        <th>Earned</th>
+      </tr>
+    </thead>
+    <tbody>
+      <% employees.forEach(emp => { %>
+        <tr>
+          <td><%= emp.name %></td>
+          <td><%= emp.email %></td>
+          <td><%= emp.department %></td>
+          <td><strong><%= emp.leaveBalances.Sick %></strong></td>
+          <td><strong><%= emp.leaveBalances.Casual %></strong></td>
+          <td><strong><%= emp.leaveBalances.Earned %></strong></td>
+        </tr>
+      <% }) %>
+    </tbody>
+  </table>
+  </div>
+  <% } %>
+</div>
+
+<%- include('../partials/footer') %>

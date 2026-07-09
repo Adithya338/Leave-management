@@ -1,0 +1,33 @@
+<%- include('../partials/header') %>
+
+<div class="card">
+  <h1>Edit Leave Request</h1>
+  <form action="/leaves/<%= leave._id %>?_method=PUT" method="POST" class="stack">
+    <div>
+      <label for="leaveType">Leave Type</label>
+      <select id="leaveType" name="leaveType" required>
+        <% ['Sick','Casual','Earned','Unpaid'].forEach(type => { %>
+          <option value="<%= type %>" <%= leave.leaveType === type ? 'selected' : '' %>><%= type %></option>
+        <% }) %>
+      </select>
+    </div>
+    <div>
+      <label for="startDate">Start Date</label>
+      <input type="date" id="startDate" name="startDate" value="<%= leave.startDate.toISOString().slice(0,10) %>" required />
+    </div>
+    <div>
+      <label for="endDate">End Date</label>
+      <input type="date" id="endDate" name="endDate" value="<%= leave.endDate.toISOString().slice(0,10) %>" required />
+    </div>
+    <div>
+      <label for="reason">Reason</label>
+      <textarea id="reason" name="reason" required><%= leave.reason %></textarea>
+    </div>
+    <div class="actions">
+      <button type="submit" class="btn btn-primary">Update Request</button>
+      <a href="/leaves" class="btn btn-secondary">Cancel</a>
+    </div>
+  </form>
+</div>
+
+<%- include('../partials/footer') %>
